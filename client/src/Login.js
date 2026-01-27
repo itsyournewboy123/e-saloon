@@ -3,6 +3,8 @@ import './css/Login.css';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
+axios.defaults.withCredentials = true;
+
 function Login() {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
@@ -10,7 +12,7 @@ function Login() {
     password: ''
   });
 
-  const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+  const API_URL = process.env.REACT_APP_API_URL || 'https://e-saloon-1.onrender.com/api';
 
   const handleChange = (e) => {
     setFormData({
