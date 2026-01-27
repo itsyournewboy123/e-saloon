@@ -3,8 +3,6 @@ import './css/Login.css';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
-axios.defaults.withCredentials = true;
-
 function Login() {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
@@ -12,7 +10,8 @@ function Login() {
     password: ''
   });
 
-  const API_URL = process.env.REACT_APP_API_URL || 'https://e-saloon-1.onrender.com/api';
+  // Use your Render backend URL
+  const API_URL = 'https://e-saloon-1.onrender.com/api';
 
   const handleChange = (e) => {
     setFormData({
@@ -25,9 +24,9 @@ function Login() {
     e.preventDefault();
     
     try {
+      console.log('Logging in:', formData);
       const response = await axios.post(`${API_URL}/auth/login`, formData);
       
-      // Store token and user info
       localStorage.setItem('token', response.data.token);
       localStorage.setItem('user', JSON.stringify(response.data.user));
       
@@ -36,7 +35,7 @@ function Login() {
       
     } catch (error) {
       console.error('Login error:', error);
-      alert(error.response?.data?.message || 'Login failed. Please try again.');
+      alert(error.response?.data?.message || 'Login failed');
     }
   };
 
@@ -61,9 +60,7 @@ function Login() {
 
         <div className="auth-form">
           <h2>Login</h2>
-          <p className="subtitle">
-            Welcome back! Please login to your account.
-          </p>
+          <p className="subtitle">Welcome back! Please login to your account.</p>
 
           <form onSubmit={handleSubmit}>
             <input 

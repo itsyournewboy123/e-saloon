@@ -12,7 +12,8 @@ function User() {
     password: ''
   });
 
-  const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+  // Use your Render backend URL
+  const API_URL = 'https://e-saloon-1.onrender.com/api';
 
   const handleChange = (e) => {
     setFormData({
@@ -25,6 +26,7 @@ function User() {
     e.preventDefault();
     
     try {
+      console.log('Registering:', formData);
       const response = await axios.post(`${API_URL}/users/register`, formData);
       
       alert('Registration successful! Please login.');
@@ -32,7 +34,7 @@ function User() {
       
     } catch (error) {
       console.error('Registration error:', error);
-      alert(error.response?.data?.message || 'Registration failed. Please try again.');
+      alert(error.response?.data?.message || 'Registration failed');
     }
   };
 
@@ -44,8 +46,6 @@ function User() {
           <a onClick={() => navigate('/home')}>Home</a>
           <a onClick={() => navigate('/services')}>Services</a>
           <a onClick={() => navigate('/salons')}>Salons</a>
-          <a href="gallery.html">Gallery</a>
-          <a href="contact.html">Contact</a>
         </nav>
       </header>
 
@@ -59,9 +59,7 @@ function User() {
 
         <div className="auth-form">
           <h2>Register</h2>
-          <p className="subtitle">
-            Create your account to get started
-          </p>
+          <p className="subtitle">Create your account to get started</p>
 
           <form onSubmit={handleSubmit}>
             <input 
