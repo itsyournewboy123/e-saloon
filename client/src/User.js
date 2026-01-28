@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './css/Login.css';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import { registerUser } from './api';
 
 function User() {
   const navigate = useNavigate();
@@ -11,30 +11,36 @@ function User() {
     email: '',
     password: ''
   });
-
-  // Use your Render backend URL
-  const API_URL = 'https://e-saloon-1.onrender.com/api';
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
     });
+    setError('');
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+    setLoading(true);
+    setError('');
+
     try {
-      console.log('Registering:', formData);
-      const response = await axios.post(`${API_URL}/users/register`, formData);
+      const response = await registerUser(formData);
       
-      alert('Registration successful! Please login.');
-      navigate('/login');
-      
-    } catch (error) {
-      console.error('Registration error:', error);
-      alert(error.response?.data?.message || 'Registration failed');
+      if (response.success) {
+        alert('Registration successful! Please login.');
+        navigate('/login');
+      } else {
+        setError(response.message || 'Registration failed');
+      }
+    } catch (err) {
+      console.error('Registration error:', err);
+      setError('Registration failed. Please try again.');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -61,6 +67,19 @@ function User() {
           <h2>Register</h2>
           <p className="subtitle">Create your account to get started</p>
 
+          {error && (
+            <div className="error-message" style={{
+              backgroundColor: '#fee',
+              color: '#c33',
+              padding: '10px',
+              borderRadius: '5px',
+              marginBottom: '15px',
+              textAlign: 'center'
+            }}>
+              {error}
+            </div>
+          )}
+
           <form onSubmit={handleSubmit}>
             <input 
               type="text" 
@@ -69,6 +88,7 @@ function User() {
               required 
               value={formData.name}
               onChange={handleChange}
+              disabled={loading}
             />
             <input 
               type="tel" 
@@ -77,6 +97,7 @@ function User() {
               required 
               value={formData.phone}
               onChange={handleChange}
+              disabled={loading}
             />
             <input 
               type="email" 
@@ -85,6 +106,7 @@ function User() {
               required 
               value={formData.email}
               onChange={handleChange}
+              disabled={loading}
             />
             <input 
               type="password" 
@@ -93,9 +115,12 @@ function User() {
               required 
               value={formData.password}
               onChange={handleChange}
+              disabled={loading}
             />
 
-            <button type="submit">Register</button>
+            <button type="submit" disabled={loading}>
+              {loading ? 'Registering...' : 'Register'}
+            </button>
           </form>
 
           <p className="switch">

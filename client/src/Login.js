@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './css/Login.css';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import { loginUser } from './api';
 
 function Login() {
   const navigate = useNavigate();
@@ -9,33 +9,37 @@ function Login() {
     email: '',
     password: ''
   });
-
-  // Use your Render backend URL
-  const API_URL = 'https://e-saloon-1.onrender.com/api';
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
     });
+    setError('');
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+    setLoading(true);
+    setError('');
+
     try {
-      console.log('Logging in:', formData);
-      const response = await axios.post(`${API_URL}/auth/login`, formData);
+      const response = await loginUser(formData);
       
-      localStorage.setItem('token', response.data.token);
-      localStorage.setItem('user', JSON.stringify(response.data.user));
-      
-      alert('Login successful!');
-      navigate('/home');
-      
-    } catch (error) {
-      console.error('Login error:', error);
-      alert(error.response?.data?.message || 'Login failed');
+      if (response.success) {
+        localStorage.setItem('user', JSON.stringify(response.user));
+        alert('Login successful!');
+        navigate('/home');
+      } else {
+        setError(response.message || 'Login failed');
+      }
+    } catch (err) {
+      console.error('Login error:', err);
+      setError('Login failed. Please try again.');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -62,6 +66,19 @@ function Login() {
           <h2>Login</h2>
           <p className="subtitle">Welcome back! Please login to your account.</p>
 
+          {error && (
+            <div className="error-message" style={{
+              backgroundColor: '#fee',
+              color: '#c33',
+              padding: '10px',
+              borderRadius: '5px',
+              marginBottom: '15px',
+              textAlign: 'center'
+            }}>
+              {error}
+            </div>
+          )}
+
           <form onSubmit={handleSubmit}>
             <input 
               type="email" 
@@ -70,6 +87,7 @@ function Login() {
               required 
               value={formData.email}
               onChange={handleChange}
+              disabled={loading}
             />
             <input 
               type="password" 
@@ -78,12 +96,15 @@ function Login() {
               required 
               value={formData.password}
               onChange={handleChange}
+              disabled={loading}
             />
-            <button type="submit">Login</button>
+            <button type="submit" disabled={loading}>
+              {loading ? 'Logging in...' : 'Login'}
+            </button>
           </form>
 
           <p className="switch">
-            Don’t have an account? <a onClick={() => navigate('/register')}>Register</a>
+            Don't have an account? <a onClick={() => navigate('/register')}>Register</a>
           </p>
         </div>
       </section>
