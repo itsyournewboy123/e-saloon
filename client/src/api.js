@@ -7,7 +7,7 @@ const API = axios.create({
       : "http://localhost:5000/api",
 });
 
-// Registration function
+// User API functions
 export const registerUser = async (userData) => {
   try {
     const response = await API.post("/register", userData);
@@ -23,7 +23,6 @@ export const registerUser = async (userData) => {
   }
 };
 
-// Login function
 export const loginUser = async (credentials) => {
   try {
     const response = await API.post("/login", credentials);
@@ -38,3 +37,40 @@ export const loginUser = async (credentials) => {
     );
   }
 };
+
+// Salon API functions
+export const registerSalon = async (salonData) => {
+  try {
+    const response = await API.post("/salons/register", salonData);
+    return response.data;
+  } catch (error) {
+    console.error("Salon registration API error:", error.response || error);
+    return (
+      error.response?.data || {
+        success: false,
+        message: "Salon registration failed",
+      }
+    );
+  }
+};
+
+// Appointment API functions
+export const bookAppointment = async (appointmentData) => {
+  try {
+    const response = await API.post("/appointments/book", appointmentData);
+    return response.data;
+  } catch (error) {
+    console.error("Appointment booking API error:", error.response || error);
+    return (
+      error.response?.data || {
+        success: false,
+        message: "Appointment booking failed",
+      }
+    );
+  }
+};
+
+// Test connection
+export const testAPI = () => API.get("/test");
+
+export default API;

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './css/Shop.css';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import { registerSalon } from './api';
 
 function Shopreg() {
   const navigate = useNavigate();
@@ -9,15 +9,14 @@ function Shopreg() {
     ownerName: '',
     ownerEmail: '',
     password: '',
-    contactEmail: '',
     mobileNumber: '',
     salonName: '',
     address: '',
     services: [],
     homeService: false
   });
-
-  const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -33,46 +32,56 @@ function Shopreg() {
         }
         return { ...prev, services };
       });
-    } else if (type === 'radio') {
-      setFormData({
-        ...formData,
+    } else if (name === 'homeService') {
+      setFormData(prev => ({
+        ...prev,
         homeService: value === 'yes'
-      });
+      }));
     } else {
-      setFormData({
-        ...formData,
+      setFormData(prev => ({
+        ...prev,
         [name]: value
-      });
+      }));
     }
+    setError('');
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
+    setError('');
     
     try {
-      const response = await axios.post(`${API_URL}/salons/register`, formData);
+      console.log('Sending salon data:', formData);
       
-      alert('Salon registered successfully!');
-      console.log('Salon:', response.data);
+      // Use the imported function
+      const response = await registerSalon(formData);
       
-      // Reset form
-      setFormData({
-        ownerName: '',
-        ownerEmail: '',
-        password: '',
-        contactEmail: '',
-        mobileNumber: '',
-        salonName: '',
-        address: '',
-        services: [],
-        homeService: false
-      });
-      
-      navigate('/home');
+      if (response.success) {
+        alert('Salon registered successfully!');
+        
+        // Reset form
+        setFormData({
+          ownerName: '',
+          ownerEmail: '',
+          password: '',
+          mobileNumber: '',
+          salonName: '',
+          address: '',
+          services: [],
+          homeService: false
+        });
+        
+        navigate('/home');
+      } else {
+        setError(response.message || 'Failed to register salon');
+      }
       
     } catch (error) {
       console.error('Registration error:', error);
-      alert('Failed to register salon. Please try again.');
+      setError(error.message || 'Failed to register salon. Please try again.');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -94,6 +103,19 @@ function Shopreg() {
             Join our platform and grow your salon business
           </p>
 
+          {error && (
+            <div className="error-message" style={{
+              backgroundColor: '#fee',
+              color: '#c33',
+              padding: '10px',
+              borderRadius: '5px',
+              marginBottom: '15px',
+              textAlign: 'center'
+            }}>
+              {error}
+            </div>
+          )}
+
           <form onSubmit={handleSubmit}>
             <h3>Owner Details</h3>
             <input 
@@ -103,6 +125,7 @@ function Shopreg() {
               required 
               value={formData.ownerName}
               onChange={handleChange}
+              disabled={loading}
             />
             <input 
               type="email" 
@@ -111,6 +134,7 @@ function Shopreg() {
               required 
               value={formData.ownerEmail}
               onChange={handleChange}
+              disabled={loading}
             />
             <input 
               type="password" 
@@ -119,6 +143,7 @@ function Shopreg() {
               required 
               value={formData.password}
               onChange={handleChange}
+              disabled={loading}
             />
 
             <h3>Contact Details</h3>
@@ -129,14 +154,7 @@ function Shopreg() {
               required 
               value={formData.mobileNumber}
               onChange={handleChange}
-            />
-            <input 
-              type="email" 
-              name="contactEmail"
-              placeholder="Contact Email" 
-              required 
-              value={formData.contactEmail}
-              onChange={handleChange}
+              disabled={loading}
             />
 
             <h3>Salon Details</h3>
@@ -147,6 +165,7 @@ function Shopreg() {
               required 
               value={formData.salonName}
               onChange={handleChange}
+              disabled={loading}
             />
             <textarea 
               name="address"
@@ -155,6 +174,7 @@ function Shopreg() {
               required 
               value={formData.address}
               onChange={handleChange}
+              disabled={loading}
             />
 
             <h3>Services Offered</h3>
@@ -165,6 +185,7 @@ function Shopreg() {
                   value="Hair Styling"
                   onChange={handleChange}
                   checked={formData.services.includes('Hair Styling')}
+                  disabled={loading}
                 /> Hair Styling
               </label>
               <label>
@@ -173,6 +194,7 @@ function Shopreg() {
                   value="Facial & Skin Care"
                   onChange={handleChange}
                   checked={formData.services.includes('Facial & Skin Care')}
+                  disabled={loading}
                 /> Facial & Skin Care
               </label>
               <label>
@@ -181,6 +203,7 @@ function Shopreg() {
                   value="Makeup Services"
                   onChange={handleChange}
                   checked={formData.services.includes('Makeup Services')}
+                  disabled={loading}
                 /> Makeup Services
               </label>
               <label>
@@ -189,6 +212,7 @@ function Shopreg() {
                   value="Hair Spa"
                   onChange={handleChange}
                   checked={formData.services.includes('Hair Spa')}
+                  disabled={loading}
                 /> Hair Spa
               </label>
             </div>
@@ -202,6 +226,7 @@ function Shopreg() {
                   value="yes"
                   onChange={handleChange}
                   checked={formData.homeService === true}
+                  disabled={loading}
                 /> Yes
               </label>
               <label>
@@ -211,11 +236,14 @@ function Shopreg() {
                   value="no"
                   onChange={handleChange}
                   checked={formData.homeService === false}
+                  disabled={loading}
                 /> No
               </label>
             </div>
 
-            <button type="submit">Submit Registration</button>
+            <button type="submit" disabled={loading}>
+              {loading ? 'Registering...' : 'Submit Registration'}
+            </button>
           </form>
         </div>
       </section>

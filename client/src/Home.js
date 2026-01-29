@@ -39,7 +39,7 @@ function Home() {
           <div className="about-text">
             <h2>About Our Salon</h2>
             <p>
-              Glow & Style Salon is a modern unisex salon offering professional
+              E salons & services is a modern unisex salon offering professional
               grooming and beauty services for men and women. With experienced
               stylists, premium products, and a relaxing environment, we focus
               on enhancing your confidence and personal style.
@@ -49,9 +49,7 @@ function Home() {
               every client feel refreshed, confident, and satisfied.
             </p>
           </div>
-          <div className="about-img">
-            <img src="/images/about.jpg" alt="Salon Interior" />
-          </div>
+         
         </div>
       </section>
 
@@ -60,8 +58,7 @@ function Home() {
         <h2>Find a Service or Salon</h2>
         <p>Search for services, salons, or locations near you</p>
         <form className="search-box">
-          <input type="text" placeholder="Search service or salon name" />
-          <input type="text" placeholder="Enter your location" />
+          
           <button type="submit" onClick={()=>navigate('/salons')}>Search</button>
         </form>
       </section>
@@ -86,9 +83,7 @@ function Home() {
             <h3>Spa & Relaxation</h3>
             <p>Hair spa, head massage, manicure & pedicure.</p>
           </div>
-          <div className="see-services-container">
-            <a onClick={()=> navigate('/salons')} className="see-services-btn">See All Services</a>
-          </div>
+          
         </div>
       </section>
 
@@ -100,45 +95,47 @@ function Home() {
         </p>
         <div className="gallery-grid">
           <div className="gallery-item">
-            <img src="/images/g1.jpg" alt="Hair Styling" />
-            <div className="overlay">Hair Styling</div>
+            <img src="/images/1.jpeg" alt="Hair Styling" />
+            
           </div>
           <div className="gallery-item">
-            <img src="/images/g1.jpg" alt="Makeup" />
-            <div className="overlay">Makeup</div>
+            <img src="/images/2.jpeg" alt="Makeup" />
+           
           </div>
           <div className="gallery-item">
-            <img src="/images/g1.jpg" alt="Facial Treatment" />
-            <div className="overlay">Skin Care</div>
+            <img src="/images/4.jpeg" alt="Facial Treatment" />
+           
+          </div>
+          <div className="gallery-item">
+            <img src="/images/6.jpeg" alt="Salon Interior" />
+            
+          </div>
+          <div className="gallery-item">
+            <img src="/images/7.jpeg" alt="Hair Spa" />
+            
+          </div>
+          <div className="gallery-item">
+            <img src="/images/8.jpeg" alt="Bridal Makeup" />
+           
+          </div>
+          <div className="gallery-item">
+            <img src="/images/9.jpeg" alt="Salon Interior" />
+            
+          </div>
+          <div className="gallery-item">
+            <img src="/images/10.jpeg" alt="Salon Interior" />
+            
           </div>
           <div className="gallery-item">
             <img src="/images/g1.jpg" alt="Salon Interior" />
-            <div className="overlay">Salon Interior</div>
+            
           </div>
-          <div className="gallery-item">
-            <img src="/images/g1.jpg" alt="Hair Spa" />
-            <div className="overlay">Hair Spa</div>
-          </div>
-          <div className="gallery-item">
-            <img src="/images/g1.jpg" alt="Bridal Makeup" />
-            <div className="overlay">Bridal Makeup</div>
-          </div>
-          <div className="gallery-item">
-            <img src="/images/g1.jpg" alt="Salon Interior" />
-            <div className="overlay">Salon Interior</div>
-          </div>
-          <div className="gallery-item">
-            <img src="/images/g1.jpg" alt="Salon Interior" />
-            <div className="overlay">Salon Interior</div>
-          </div>
-          <div className="gallery-item">
-            <img src="/images/g1.jpg" alt="Salon Interior" />
-            <div className="overlay">Salon Interior</div>
+           <div className="gallery-item">
+            <img src="https://plus.unsplash.com/premium_photo-1669675936121-6d3d42244ab5?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8c2Fsb258ZW58MHx8MHx8fDA%3D" alt="Salon Interior" />
+            
           </div>
         </div>
-        <div className="see-more-container">
-          <a href="#" className="see-more-btn">See More</a>
-        </div>
+       
       </section>
 
       {/* REGISTRATION */}
@@ -161,7 +158,7 @@ function Home() {
 
       {/* FOOTER */}
       <footer>
-        <p>© 2025 Glow & Style Salon. All rights reserved.</p>
+        <p>© 2025 E salons & services. All rights reserved.</p>
       </footer>
     </div>
   );

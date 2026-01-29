@@ -65,7 +65,7 @@ body {
 /* ================= LEFT IMAGE ================= */
 .auth-image {
   flex: 1;
-  background: url("../images/appointment.jpg") center / cover no-repeat;
+  background: url("https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80") center / cover no-repeat;
   position: relative;
 }
 
@@ -109,7 +109,7 @@ body {
 
 .subtitle {
   margin-bottom: 30px;
-  color: #ccc;
+  color: #d2c7c7;
 }
 
 /* ================= FORM ================= */
@@ -154,9 +154,31 @@ body {
 .auth-form button:hover {
   background: var(--white);
   color: var(--black);
-  box-shadow: 0 0 15px rgba(201, 162, 77, 0.8);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
 }
 
+/* ================= SELECT OPTION STYLING ================= */
+.auth-form select {
+  background: #111;
+  color: #ffffff;
+}
+
+.auth-form option {
+  background: #111;
+  color: #ffffff;
+}
+
+/* For styling when dropdown is open */
+.auth-form select:focus option {
+  background: #222;
+  color: #ffffff;
+}
+
+/* Individual option hover styling */
+.auth-form option:hover {
+  background: #c9a24d !important;
+  color: #000000 !important;
+}
 /* ================= SWITCH TEXT ================= */
 .switch {
   margin-top: 20px;
@@ -168,7 +190,34 @@ body {
 .switch input[type="checkbox"] {
   margin-right: 10px;
 }
+/* ================= TEXTAREA STYLING ================= */
+.auth-form textarea {
+  background: transparent;
+  border: 1px solid #444;
+  padding: 14px;
+  margin-bottom: 18px;
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: "Segoe UI", sans-serif;
+  resize: vertical;
+  min-height: 60px;
+  transition: border-color 0.3s;
+}
 
+.auth-form textarea::placeholder {
+  color: #aaa;
+}
+
+.auth-form textarea:focus {
+  outline: none;
+  border-color: #c9a24d;
+}
+
+.auth-form textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
 /* ================= RESPONSIVE ================= */
 @media (max-width: 900px) {
   .auth-container {

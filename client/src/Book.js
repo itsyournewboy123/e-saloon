@@ -1,6 +1,7 @@
 import React, { useState } from "react";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { bookAppointment } from "./api";
+import './css/Book.css';
 
 function Book() {
   const navigate = useNavigate();
@@ -10,80 +11,85 @@ function Book() {
     phone: '',
     salon: '',
     service: '',
-    stylist: 'Any Available',
     date: '',
     time: '',
-    notes: '',
-    promoCode: ''
+    notes: ''
   });
-
-  const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
     });
+    setError('');
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
+    setError('');
     
     try {
-      // Get userId from localStorage (assuming user is logged in)
+      // Get userId from localStorage
       const user = JSON.parse(localStorage.getItem('user'));
       const appointmentData = {
         ...formData,
         userId: user?.id || 'guest'
       };
 
-      const response = await axios.post(`${API_URL}/appointments/book`, appointmentData);
+      console.log('Sending appointment data:', appointmentData);
       
-      alert('Appointment booked successfully!');
-      console.log('Appointment:', response.data);
+      // Use the imported function
+      const response = await bookAppointment(appointmentData);
       
-      // Reset form
-      setFormData({
-        customerName: '',
-        email: '',
-        phone: '',
-        salon: '',
-        service: '',
-        stylist: 'Any Available',
-        date: '',
-        time: '',
-        notes: '',
-        promoCode: ''
-      });
-      
-      // Navigate to confirmation or home page
-      navigate('/home');
+      if (response.success) {
+        alert('Appointment booked successfully!');
+        
+        // Reset form
+        setFormData({
+          customerName: '',
+          email: '',
+          phone: '',
+          salon: '',
+          service: '',
+          date: '',
+          time: '',
+          notes: ''
+        });
+        
+        navigate('/home');
+      } else {
+        setError(response.message || 'Failed to book appointment');
+      }
       
     } catch (error) {
       console.error('Booking error:', error);
-      alert('Failed to book appointment. Please try again.');
+      setError(error.message || 'Failed to book appointment. Please try again.');
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <div>
       <header className="navbar">
-        <div className="logo">Studio29</div>
+        <div className="logo">Glow & Style</div>
         <nav>
-          <a href="/home">Home</a>
-          <a href="/services">Services</a>
-          <a href="/gallery">Gallery</a>
-          <a href="/book-appointment" className="active">
+          <a onClick={() => navigate('/home')}>Home</a>
+          <a onClick={() => navigate('/services')}>Services</a>
+          <a onClick={() => navigate('/salons')}>Salons</a>
+          <a onClick={() => navigate('/book')} className="active">
             Book Appointment
           </a>
-          <a href="/contact">Contact</a>
         </nav>
       </header>
 
       <section className="auth-container">
         <div className="auth-image">
           <div className="overlay">
-            <h1>Studio29</h1>
+            <h1>Glow & Style</h1>
             <p>Book your appointment easily and quickly</p>
           </div>
         </div>
@@ -94,6 +100,19 @@ function Book() {
             Fill the details below to reserve your slot
           </p>
 
+          {error && (
+            <div className="error-message" style={{
+              backgroundColor: '#fee',
+              color: '#c33',
+              padding: '10px',
+              borderRadius: '5px',
+              marginBottom: '15px',
+              textAlign: 'center'
+            }}>
+              {error}
+            </div>
+          )}
+
           <form onSubmit={handleSubmit}>
             <input 
               type="text" 
@@ -102,6 +121,7 @@ function Book() {
               required 
               value={formData.customerName}
               onChange={handleChange}
+              disabled={loading}
             />
             <input 
               type="email" 
@@ -110,6 +130,7 @@ function Book() {
               required 
               value={formData.email}
               onChange={handleChange}
+              disabled={loading}
             />
             <input 
               type="tel" 
@@ -118,6 +139,7 @@ function Book() {
               required 
               value={formData.phone}
               onChange={handleChange}
+              disabled={loading}
             />
 
             <select 
@@ -125,10 +147,12 @@ function Book() {
               required 
               value={formData.salon}
               onChange={handleChange}
+              disabled={loading}
             >
               <option value="">Select Salon</option>
-              <option value="Studio29 - Downtown">Studio29 - Downtown</option>
-              <option value="Studio29 - Uptown">Studio29 - Uptown</option>
+              <option value="Glow & Style - Downtown">Glow & Style - Downtown</option>
+              <option value="Glow & Style - Uptown">Glow & Style - Uptown</option>
+              <option value="Glow & Style - Westside">Glow & Style - Westside</option>
             </select>
 
             <select 
@@ -136,23 +160,16 @@ function Book() {
               required 
               value={formData.service}
               onChange={handleChange}
+              disabled={loading}
             >
               <option value="">Select Service</option>
               <option value="Haircut">Haircut</option>
               <option value="Facial">Facial</option>
               <option value="Manicure">Manicure</option>
               <option value="Pedicure">Pedicure</option>
-            </select>
-
-            <select 
-              name="stylist"
-              value={formData.stylist}
-              onChange={handleChange}
-            >
-              <option value="Any Available">Preferred Stylist (Optional)</option>
-              <option value="Any Available">Any Available</option>
-              <option value="Stylist A">Stylist A</option>
-              <option value="Stylist B">Stylist B</option>
+              <option value="Hair Coloring">Hair Coloring</option>
+              <option value="Hair Spa">Hair Spa</option>
+              <option value="Makeup">Makeup</option>
             </select>
 
             <input 
@@ -161,19 +178,30 @@ function Book() {
               required 
               value={formData.date}
               onChange={handleChange}
+              disabled={loading}
             />
-           
 
             <input 
-              type="text" 
+              type="time" 
+              name="time"
+              required 
+              value={formData.time}
+              onChange={handleChange}
+              disabled={loading}
+            />
+
+            <textarea 
               name="notes"
               placeholder="Special Requests / Notes" 
               value={formData.notes}
               onChange={handleChange}
+              disabled={loading}
+              rows="3"
             />
-           
 
-            <button type="submit">Confirm Appointment</button>
+            <button type="submit" disabled={loading}>
+              {loading ? 'Booking...' : 'Confirm Appointment'}
+            </button>
           </form>
         </div>
       </section>
