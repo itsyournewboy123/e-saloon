@@ -75,7 +75,15 @@ function Book() {
   return (
     <div>
       <header className="navbar">
-        <div className="logo">Glow & Style</div>
+         <div className="logo">
+    <img 
+      src="/images/ed.png" 
+      alt="E-Saloon Logo" 
+      className="logo-image"
+      style={{ height: '50px', marginRight: '10px' }}
+    />
+    
+  </div>
         <nav>
           <a onClick={() => navigate('/home')}>Home</a>
           <a onClick={() => navigate('/services')}>Services</a>

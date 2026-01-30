@@ -1,5 +1,6 @@
 import React from 'react';
 import './css/Home.css';
+import galleryData from './data/gallaryData';
 import { useNavigate} from 'react-router-dom';
 
 function Home() {
@@ -8,22 +9,28 @@ function Home() {
 
   return (
     <div>
-      {/* NAV BAR */}
-      <header className="navbar">
-        <div className="logo">Glow & Style</div>
-        <nav>
-          <a onClick={() => navigate('/')}>Home</a>
-          <a onClick={() => navigate('/about')}>About</a>
-          <a onClick={() => navigate('/services')}>Services</a>
-          <a onClick={() => navigate('/salons') } >Salon List</a>
-          <a href="#gallery">Gallery</a>
-          <a href="#contact">Contact</a>
-          {/* SIGN IN BUTTON */}
-         <a className="sign-in-btn" onClick={() => navigate('/login')}>Log in</a>
-        </nav>
-        
-      </header>
-
+      
+{/* NAV BAR */}
+<header className="navbar">
+  <div className="logo">
+    <img 
+      src="/images/ed.png" 
+      alt="E-Saloon Logo" 
+      className="logo-image"
+      style={{ height: '50px', marginRight: '10px' }}
+    />
+    
+  </div>
+  <nav>
+    <a onClick={() => navigate('/')}>Home</a>
+    <a onClick={() => navigate('/services')}>Services</a>
+    <a onClick={() => navigate('/salons')}>Salon List</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+    {/* SIGN IN BUTTON */}
+    <a className="sign-in-btn" onClick={() => navigate('/login')}>Log in</a>
+  </nav>
+</header>
       {/* HERO */}
       <section className="hero">
         <div className="hero-content">
@@ -64,79 +71,80 @@ function Home() {
       </section>
 
       {/* SERVICES */}
+      
       <section className="services" id="services">
         <h2>Our Services</h2>
+          {/* MEN SERVICES */}
+      <section className="services-section">
+        <h2>Men Services</h2>
+
         <div className="services-grid">
           <div className="service-card">
-            <h3>Hair Styling</h3>
-            <p>Haircuts, coloring, smoothing, straightening & styling.</p>
+            <h3>Haircut & Styling</h3>
+            <p>Trendy haircuts & professional styling</p>
           </div>
           <div className="service-card">
-            <h3>Skin Care</h3>
-            <p>Facials, clean-ups, detan treatments & skincare solutions.</p>
+            <h3>Beard Grooming</h3>
+            <p>Beard trimming, shaping & spa</p>
           </div>
           <div className="service-card">
-            <h3>Makeup</h3>
-            <p>Party makeup, bridal makeup & professional looks.</p>
+            <h3>Hair Color</h3>
+            <p>Global color, highlights & grey coverage</p>
           </div>
           <div className="service-card">
-            <h3>Spa & Relaxation</h3>
-            <p>Hair spa, head massage, manicure & pedicure.</p>
+            <h3>Facial</h3>
+            <p>Skin rejuvenation & cleansing</p>
           </div>
-          
         </div>
       </section>
 
-      {/* GALLERY */}
-      <section className="gallery" id="gallery">
-        <h2>Our Gallery</h2>
-        <p className="gallery-subtitle">
-          A glimpse of our salon work, styles, and happy moments
-        </p>
-        <div className="gallery-grid">
-          <div className="gallery-item">
-            <img src="/images/1.jpeg" alt="Hair Styling" />
-            
+      {/* WOMEN SERVICES */}
+      <section className="services-section dark">
+        <h2>Women Services</h2>
+
+        <div className="services-grid">
+          <div className="service-card">
+            <h3>Haircut & Styling</h3>
+            <p>Layer cuts, blow-dry & hair styling</p>
           </div>
-          <div className="gallery-item">
-            <img src="/images/2.jpeg" alt="Makeup" />
-           
+          <div className="service-card">
+            <h3>Hair Treatments</h3>
+            <p>Smoothening, keratin & spa</p>
           </div>
-          <div className="gallery-item">
-            <img src="/images/4.jpeg" alt="Facial Treatment" />
-           
+          <div className="service-card">
+            <h3>Facial & Cleanup</h3>
+            <p>Glow facials & skin treatments</p>
           </div>
-          <div className="gallery-item">
-            <img src="/images/6.jpeg" alt="Salon Interior" />
-            
-          </div>
-          <div className="gallery-item">
-            <img src="/images/7.jpeg" alt="Hair Spa" />
-            
-          </div>
-          <div className="gallery-item">
-            <img src="/images/8.jpeg" alt="Bridal Makeup" />
-           
-          </div>
-          <div className="gallery-item">
-            <img src="/images/9.jpeg" alt="Salon Interior" />
-            
-          </div>
-          <div className="gallery-item">
-            <img src="/images/10.jpeg" alt="Salon Interior" />
-            
-          </div>
-          <div className="gallery-item">
-            <img src="/images/g1.jpg" alt="Salon Interior" />
-            
-          </div>
-           <div className="gallery-item">
-            <img src="https://plus.unsplash.com/premium_photo-1669675936121-6d3d42244ab5?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8c2Fsb258ZW58MHx8MHx8fDA%3D" alt="Salon Interior" />
-            
+          <div className="service-card">
+            <h3>Makeup</h3>
+            <p>Party, bridal & engagement makeup</p>
           </div>
         </div>
-       
       </section>
+
+       
+        
+      </section>
+
+    <section className="gallery" id="gallery">
+      <h2>Our Gallery</h2>
+      <p className="gallery-subtitle">
+        A glimpse of our salon work, styles, and happy moments
+      </p>
+      <div className="gallery-grid">
+        {galleryData.map((item) => (
+          <div className="gallery-item" key={item.id}>
+            <img 
+              src={item.src} 
+              alt={item.alt} 
+              loading="lazy" // For better performance
+            />
+          </div>
+        ))}
+      </div>
+    </section>
+       
+      
 
       {/* REGISTRATION */}
       <section className="register-shop" id="register-shop">

@@ -1,19 +1,29 @@
+// SalonList.js
 import React from 'react';
 import './css/Salons.css';
 import { useNavigate } from 'react-router-dom';
+import salonData from './data/salonData';
+
 function SalonList() {
   const navigate = useNavigate();
+
   return (
     <div>
       {/* NAVBAR */}
       <header className="navbar">
-        <div className="logo">Glow & Style</div>
+        <div className="logo">
+    <img 
+      src="/images/ed.png" 
+      alt="E-Saloon Logo" 
+      className="logo-image"
+      style={{ height: '50px', marginRight: '10px' }}
+    />
+    
+  </div>
         <nav>
           <a onClick={() => navigate('/home')}>Home</a>
-          <a onClick={() => navigate('/services')}>Services</a>
          
-          
-          <a  onClick={() => navigate('/login')}>Log in</a>
+         
         </nav>
       </header>
 
@@ -25,67 +35,23 @@ function SalonList() {
 
       {/* SALON LIST */}
       <section className="salon-list">
-
-        {/* CARD */}
-        <div className="salon-card">
-          <img src="images/salon1.jpg" alt="Salon Image" />
-          <div className="salon-info">
-            <h3>Studio 29 Unisex Salon</h3>
-            <p className="city">📍 Bengaluru</p>
-            <p className="rating">⭐ 4.8 / 5</p>
-            <p className="home-service">🏠 Home Service Available</p>
-            <a className="btn" onClick={() =>navigate('/detail')} >View Details</a>
+        {salonData.map((salon) => (
+          <div className="salon-card" key={salon.id}>
+            <img src={salon.image} alt="Salon Image" />
+            <div className="salon-info">
+              <h3>{salon.name}</h3>
+              <p className="city">📍 {salon.city}</p>
+              <p className="rating">⭐ {salon.rating} / 5</p>
+              <p className={`home-service ${salon.homeService ? '' : 'no'}`}>
+                {salon.homeService ? '🏠 Home Service Available' : '❌ Home Service Not Available'}
+              </p>
+              {/* Pass salon ID in URL */}
+              <a className="btn" onClick={() => navigate(`/detail/${salon.id}`)}>
+                View Details
+              </a>
+            </div>
           </div>
-        </div>
-
-        {/* CARD */}
-        <div className="salon-card">
-          <img src="images/salon2.jpg" alt="Salon Image" />
-          <div className="salon-info">
-            <h3>Glow Beauty Lounge</h3>
-            <p className="city">📍 Mumbai</p>
-            <p className="rating">⭐ 4.5 / 5</p>
-            <p className="home-service no">❌ Home Service Not Available</p>
-           <a className="btn" onClick={() =>navigate('/detail')} >View Details</a>
-          </div>
-        </div>
-
-        {/* CARD */}
-        <div className="salon-card">
-          <img src="images/salon1.jpg" alt="Salon Image" />
-          <div className="salon-info">
-            <h3>Studio 29 Unisex Salon</h3>
-            <p className="city">📍 Bengaluru</p>
-            <p className="rating">⭐ 4.8 / 5</p>
-            <p className="home-service">🏠 Home Service Available</p>
-             <a className="btn" onClick={() =>navigate('/detail')} >View Details</a>
-          </div>
-        </div>
-
-        {/* CARD */}
-        <div className="salon-card">
-          <img src="images/salon1.jpg" alt="Salon Image" />
-          <div className="salon-info">
-            <h3>Studio 29 Unisex Salon</h3>
-            <p className="city">📍 Bengaluru</p>
-            <p className="rating">⭐ 4.8 / 5</p>
-            <p className="home-service">🏠 Home Service Available</p>
-             <a className="btn" onClick={() =>navigate('/detail')} >View Details</a>
-          </div>
-        </div>
-
-        {/* CARD */}
-        <div className="salon-card">
-          <img src="images/salon1.jpg" alt="Salon Image" />
-          <div className="salon-info">
-            <h3>Studio 29 Unisex Salon</h3>
-            <p className="city">📍 Bengaluru</p>
-            <p className="rating">⭐ 4.8 / 5</p>
-            <p className="home-service">🏠 Home Service Available</p>
-             <a className="btn" onClick={() =>navigate('/detail')} >View Details</a>
-          </div>
-        </div>
-
+        ))}
       </section>
 
       {/* CONTACT */}
@@ -100,7 +66,6 @@ function SalonList() {
       <footer>
         <p>© 2025 Glow & Style. All rights reserved.</p>
       </footer>
-
     </div>
   );
 }

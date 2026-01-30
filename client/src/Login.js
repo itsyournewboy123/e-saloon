@@ -31,7 +31,7 @@ function Login() {
       if (response.success) {
         localStorage.setItem('user', JSON.stringify(response.user));
         alert('Login successful!');
-        navigate('/home');
+        navigate('/salons');
       } else {
         setError(response.message || 'Login failed');
       }
@@ -46,7 +46,15 @@ function Login() {
   return (
     <div>
       <header className="navbar">
-        <div className="logo">Glow & Style</div>
+        <div className="logo">
+    <img 
+      src="/images/ed.png" 
+      alt="E-Saloon Logo" 
+      className="logo-image"
+      style={{ height: '50px', marginRight: '10px' }}
+    />
+    
+  </div>
         <nav>
           <a onClick={() => navigate('/home')}>Home</a>
           <a onClick={() => navigate('/services')}>Services</a>
@@ -98,7 +106,7 @@ function Login() {
               onChange={handleChange}
               disabled={loading}
             />
-            <button type="submit" disabled={loading}>
+            <button type="submit" disabled={loading} >
               {loading ? 'Logging in...' : 'Login'}
             </button>
           </form>
