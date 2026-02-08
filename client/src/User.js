@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import './css/Login.css';
 import { useNavigate } from 'react-router-dom';
 import { registerUser } from './api';
+import Navbar from './Navbar';
 
 function User() {
   const navigate = useNavigate();
@@ -46,27 +47,11 @@ function User() {
 
   return (
     <div>
-      <header className="navbar">
-         <div className="logo">
-    <img 
-      src="/images/ed.png" 
-      alt="E-Saloon Logo" 
-      className="logo-image"
-      style={{ height: '50px', marginRight: '10px' }}
-    />
-    
-  </div>
-        <nav>
-          <a onClick={() => navigate('/home')}>Home</a>
-          <a onClick={() => navigate('/services')}>Services</a>
-          <a onClick={() => navigate('/salons')}>Salons</a>
-        </nav>
-      </header>
-
+      <Navbar/>
       <section className="auth-container">
         <div className="auth-image">
           <div className="overlay">
-            <h1>Join Glow & Style</h1>
+            <h1>Join E salon</h1>
             <p>Be part of a premium salon experience.</p>
           </div>
         </div>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import './css/Login.css';
 import { useNavigate } from 'react-router-dom';
 import { loginUser } from './api';
+import Navbar from './Navbar';
 
 function Login() {
   const navigate = useNavigate();
@@ -31,7 +32,7 @@ function Login() {
       if (response.success) {
         localStorage.setItem('user', JSON.stringify(response.user));
         alert('Login successful!');
-        navigate('/salons');
+        navigate('/home');
       } else {
         setError(response.message || 'Login failed');
       }
@@ -45,23 +46,7 @@ function Login() {
 
   return (
     <div>
-      <header className="navbar">
-        <div className="logo">
-    <img 
-      src="/images/ed.png" 
-      alt="E-Saloon Logo" 
-      className="logo-image"
-      style={{ height: '50px', marginRight: '10px' }}
-    />
-    
-  </div>
-        <nav>
-          <a onClick={() => navigate('/home')}>Home</a>
-          <a onClick={() => navigate('/services')}>Services</a>
-          <a onClick={() => navigate('/salons')}>Salons</a>
-        </nav>
-      </header>
-
+      <Navbar/>
       <section className="auth-container">
         <div className="auth-image">
           <div className="overlay">
