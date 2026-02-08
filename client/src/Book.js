@@ -435,7 +435,7 @@ function Book() {
               disabled={loading || bookingSuccess || salonsLoading || !selectedSalon}
               className="submit-btn"
             >
-              {loading ? 'Booking Appointment...' : 
+              { 
                bookingSuccess ? '✅ Booked Successfully!' : 
                'Confirm Appointment'}
             </button>
