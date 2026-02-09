@@ -165,7 +165,7 @@
 }
 
 .profile-btn:hover {
-  background: #2d1c1c;
+  background: #d4b15e;
   transform: translateY(-2px);
   box-shadow: 0 4px 15px rgba(201, 162, 77, 0.3);
 }
@@ -186,15 +186,15 @@
   margin-left: 5px;
 }
 
-/* DROPDOWN MENU */
+/* DROPDOWN MENU - UPDATED COLOR THEME */
 .dropdown-menu {
   position: absolute;
   top: 100%;
   right: 0;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-  min-width: 180px;
+  background: #1a1a1a; /* Dark background */
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  min-width: 220px;
   margin-top: 10px;
   overflow: hidden;
   z-index: 1000;
@@ -203,6 +203,7 @@
   visibility: hidden;
   transform: translateY(-10px);
   transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+  border: 1px solid #333;
 }
 
 .user-profile-menu:hover .dropdown-menu,
@@ -223,31 +224,112 @@
   }
 }
 
+/* Dropdown Header */
+.dropdown-header {
+  background: #2a2a2a;
+  padding: 20px;
+  border-bottom: 1px solid #333;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-avatar-small {
+  width: 40px;
+  height: 40px;
+  background: #c9a24d;
+  color: #000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.user-info strong {
+  color: #fff;
+  display: block;
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+
+.user-info small {
+  color: #aaa;
+  font-size: 12px;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.user-role-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #000;
+}
+
+.user-role-badge.user {
+  background: #4CAF50; /* Green for customers */
+}
+
+.user-role-badge.salon {
+  background: #2196F3; /* Blue for salon owners */
+}
+
+.user-role-badge.admin {
+  background: #FF9800; /* Orange for admins */
+}
+
+/* Dropdown Items */
+.dropdown-divider {
+  height: 1px;
+  background: #333;
+  margin: 10px 0;
+}
+
 .dropdown-menu a {
   display: block;
-  padding: 12px 20px;
-  color: #333;
+  padding: 15px 20px;
+  color: #fff;
   text-decoration: none;
   font-size: 14px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid #2a2a2a;
   transition: all 0.3s ease;
-  background: #fff;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .dropdown-menu a:hover {
-  background: #f5f5f5;
+  background: #2a2a2a;
   color: #c9a24d;
   padding-left: 25px;
 }
 
 .dropdown-menu a:last-child {
   border-bottom: none;
-  color: #d9534f;
+  color: #ff6b6b;
 }
 
 .dropdown-menu a:last-child:hover {
-  background: #fee;
-  color: #c9302c;
+  background: #2a2a2a;
+  color: #ff4444;
+}
+
+/* Logout link specific styling */
+.logout-link {
+  color: #ff6b6b !important;
+}
+
+.logout-link:hover {
+  background: rgba(255, 107, 107, 0.1) !important;
 }
 
 /* NOTIFICATIONS */

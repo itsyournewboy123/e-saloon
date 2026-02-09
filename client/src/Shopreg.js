@@ -313,7 +313,7 @@ function Shopreg() {
             {/* Services Section */}
             <div className="form-section">
               <h3>💇 Services Offered</h3>
-              <p style={{ fontSize: '14px', color: '#666', marginBottom: '15px' }}>
+              <p style={{ fontSize: '14px', color: '#d7c6c6', marginBottom: '15px' }}>
                 Add your services with pricing and duration
               </p>
               
@@ -321,9 +321,9 @@ function Shopreg() {
                 <div key={index} className="service-input-group" style={{ 
                   marginBottom: '15px', 
                   padding: '15px', 
-                  backgroundColor: '#f9f9f9', 
+                  backgroundColor: '#171010', 
                   borderRadius: '8px',
-                  border: '1px solid #ddd'
+                  border: '1px solid #7e7c7c'
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
                     <strong>Service #{index + 1}</strong>
@@ -381,7 +381,7 @@ function Shopreg() {
                 style={{ 
                   width: '100%', 
                   padding: '10px', 
-                  background: '#4CAF50', 
+                  background: '#0b0d0b', 
                   color: 'white', 
                   border: 'none', 
                   borderRadius: '5px',
