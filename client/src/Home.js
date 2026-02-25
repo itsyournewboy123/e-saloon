@@ -8,7 +8,7 @@ import Navbar from './Navbar';
 // Service images (replace with actual image paths in your project)
 const serviceImages = {
   men: {
-    haircut: '/images/men-haircut.jpg',
+    haircut: '/images/2.jpeg',
     beard: '/images/beard-grooming.jpg',
     haircolor: '/images/men-haircolor.jpg',
     facial: '/images/men-facial.jpg'
@@ -215,12 +215,7 @@ function Home() {
                 <div className="service-content">
                   <h4>{service.title}</h4>
                   <p>{service.description}</p>
-                  <button 
-                    className="service-btn"
-                    onClick={() => navigate('/salons')}
-                  >
-                    Book Now
-                  </button>
+                  
                 </div>
               </div>
             ))}
@@ -248,12 +243,7 @@ function Home() {
                 <div className="service-content">
                   <h4>{service.title}</h4>
                   <p>{service.description}</p>
-                  <button 
-                    className="service-btn"
-                    onClick={() => navigate('/salons')}
-                  >
-                    Book Now
-                  </button>
+                
                 </div>
               </div>
             ))}
