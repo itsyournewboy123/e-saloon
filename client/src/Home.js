@@ -9,6 +9,7 @@ import Navbar from './Navbar';
 // Service images - REAL SALON IMAGES (Pexels se li gayi)
 const serviceImages = {
   men: {
+<<<<<<< HEAD
     // Haircut & Styling - barber haircut kar raha hai
     haircut: 'https://images.pexels.com/photos/1570807/pexels-photo-1570807.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
     
@@ -19,6 +20,12 @@ const serviceImages = {
     haircolor:'https://media.istockphoto.com/id/1290326745/photo/hairdresser-dyeing-hair-of-young-man-in-salon.jpg?s=612x612&w=0&k=20&c=2v7vXe1YHnZ9fQjZ8kXkXkXkXkXkXkXkXkXkXkXkXkXk=',
     // Facial - REAL men facial
     facial: 'https://images.pexels.com/photos/6629882/pexels-photo-6629882.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'
+=======
+    haircut: '/images/2.jpeg',
+    beard: '/images/beard-grooming.jpg',
+    haircolor: '/images/men-haircolor.jpg',
+    facial: '/images/men-facial.jpg'
+>>>>>>> 11c3ce977620333f9d72cd48e647a4a3baae84a4
   },
   women: {
     // Women Haircut - ladies ka haircut
@@ -221,12 +228,7 @@ function Home() {
                 <div className="service-content">
                   <h4>{service.title}</h4>
                   <p>{service.description}</p>
-                  <button 
-                    className="service-btn"
-                    onClick={() => navigate('/salons')}
-                  >
-                    Book Now
-                  </button>
+                  
                 </div>
               </div>
             ))}
@@ -254,12 +256,7 @@ function Home() {
                 <div className="service-content">
                   <h4>{service.title}</h4>
                   <p>{service.description}</p>
-                  <button 
-                    className="service-btn"
-                    onClick={() => navigate('/salons')}
-                  >
-                    Book Now
-                  </button>
+                
                 </div>
               </div>
             ))}
