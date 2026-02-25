@@ -1,3 +1,4 @@
+
 // Home.js
 import React, { useState, useEffect } from 'react';
 import './css/Home.css';
@@ -5,19 +6,32 @@ import galleryData from './data/gallaryData';
 import { useNavigate } from 'react-router-dom';
 import Navbar from './Navbar';
 
-// Service images (replace with actual image paths in your project)
+// Service images - REAL SALON IMAGES (Pexels se li gayi)
 const serviceImages = {
   men: {
-    haircut: '/images/men-haircut.jpg',
-    beard: '/images/beard-grooming.jpg',
-    haircolor: '/images/men-haircolor.jpg',
-    facial: '/images/men-facial.jpg'
+    // Haircut & Styling - barber haircut kar raha hai
+    haircut: 'https://images.pexels.com/photos/1570807/pexels-photo-1570807.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+    
+     // Beard Grooming - REAL beard trim/image
+    beard: 'https://images.pexels.com/photos/3998422/pexels-photo-3998422.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+    
+    // Hair Color - REAL hair coloring process
+    haircolor:'https://media.istockphoto.com/id/1290326745/photo/hairdresser-dyeing-hair-of-young-man-in-salon.jpg?s=612x612&w=0&k=20&c=2v7vXe1YHnZ9fQjZ8kXkXkXkXkXkXkXkXkXkXkXkXkXk=',
+    // Facial - REAL men facial
+    facial: 'https://images.pexels.com/photos/6629882/pexels-photo-6629882.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'
   },
   women: {
-    haircut: '/images/women-haircut.jpg',
-    hairtreatments: '/images/hair-treatments.jpg',
-    facial: '/images/women-facial.jpg',
-    makeup: '/images/makeup.jpg'
+    // Women Haircut - ladies ka haircut
+    haircut: 'https://images.pexels.com/photos/3993445/pexels-photo-3993445.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+    
+    // Hair Treatments - hair treatment/spa
+    hairtreatments: 'https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+    
+    // Women Facial - ladies facial
+    facial: 'https://images.pexels.com/photos/5069485/pexels-photo-5069485.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+    
+    // Makeup - makeup karte hue
+    makeup: 'https://images.pexels.com/photos/2889668/pexels-photo-2889668.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'
   }
 };
 
@@ -54,29 +68,25 @@ function Home() {
       id: 1, 
       title: 'Haircut & Styling', 
       description: 'Trendy haircuts & professional styling', 
-      image: serviceImages.men.haircut,
-      gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+      image: serviceImages.men.haircut
     },
     { 
       id: 2, 
       title: 'Beard Grooming', 
       description: 'Beard trimming, shaping & spa', 
-      image: serviceImages.men.beard,
-      gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)'
+      image: serviceImages.men.beard
     },
     { 
       id: 3, 
       title: 'Hair Color', 
       description: 'Global color, highlights & grey coverage', 
-      image: serviceImages.men.haircolor,
-      gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'
+      image: serviceImages.men.haircolor
     },
     { 
       id: 4, 
       title: 'Facial', 
       description: 'Skin rejuvenation & cleansing', 
-      image: serviceImages.men.facial,
-      gradient: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)'
+      image: serviceImages.men.facial
     }
   ];
 
@@ -86,29 +96,25 @@ function Home() {
       id: 5, 
       title: 'Haircut & Styling', 
       description: 'Layer cuts, blow-dry & hair styling', 
-      image: serviceImages.women.haircut,
-      gradient: 'linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)'
+      image: serviceImages.women.haircut
     },
     { 
       id: 6, 
       title: 'Hair Treatments', 
       description: 'Smoothening, keratin & spa', 
-      image: serviceImages.women.hairtreatments,
-      gradient: 'linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%)'
+      image: serviceImages.women.hairtreatments
     },
     { 
       id: 7, 
       title: 'Facial & Cleanup', 
       description: 'Glow facials & skin treatments', 
-      image: serviceImages.women.facial,
-      gradient: 'linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)'
+      image: serviceImages.women.facial
     },
     { 
       id: 8, 
       title: 'Makeup', 
       description: 'Party, bridal & engagement makeup', 
-      image: serviceImages.women.makeup,
-      gradient: 'linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)'
+      image: serviceImages.women.makeup
     }
   ];
 
@@ -206,8 +212,8 @@ function Home() {
                 <div 
                   className="service-image" 
                   style={{ 
-                    backgroundImage: `url(${service.image})`,
-                    background: service.gradient
+                    backgroundImage: `url(${service.image})`
+                    // background: service.gradient  <- REMOVED - ab sirf image dikhegi
                   }}
                 >
                   <div className="service-badge">Popular</div>
@@ -239,8 +245,8 @@ function Home() {
                 <div 
                   className="service-image" 
                   style={{ 
-                    backgroundImage: `url(${service.image})`,
-                    background: service.gradient
+                    backgroundImage: `url(${service.image})`
+                    // background: service.gradient  <- REMOVED - ab sirf image dikhegi
                   }}
                 >
                   <div className="service-badge">Best Seller</div>

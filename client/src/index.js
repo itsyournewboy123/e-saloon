@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 import Home from './Home';
-import SalonList from './SalonList';   
+import SalonList from './Salonlist';   
 import Detail from './Detail';
 import Login from './Login';
 import User from './User';
